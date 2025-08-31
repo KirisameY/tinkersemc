@@ -35,6 +35,6 @@ public class NotEnoughEmc
     private void commonSetup(final FMLCommonSetupEvent event)
     {
         // Some common setup code
-        LOGGER.info("Tinkers' emc common setup");
+        LOGGER.info("Not Enough Emc common setup");
     }
 }

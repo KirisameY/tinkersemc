@@ -1,6 +1,7 @@
 package com.kirisamey.notenoughemc.emcmappers.tconstruct;
 
 import com.electronwill.nightconfig.core.file.CommentedFileConfig;
+import com.kirisamey.notenoughemc.utils.EMCMapperUtils;
 import moze_intel.projecte.api.mapper.EMCMapper;
 import moze_intel.projecte.api.mapper.IEMCMapper;
 import moze_intel.projecte.api.mapper.collector.IMappingCollector;
@@ -34,6 +35,9 @@ public class ItemCastingMapper implements IEMCMapper<NormalizedSimpleStack, Long
     public void addMappings(IMappingCollector<NormalizedSimpleStack, Long> iMappingCollector,
                             CommentedFileConfig commentedFileConfig, ReloadableServerResources reloadableServerResources,
                             RegistryAccess registryAccess, ResourceManager resourceManager) {
+        var collector = EMCMapperUtils.getCollector(iMappingCollector);
+        if (collector == null) return;
+
         var recipeManager = reloadableServerResources.getRecipeManager();
         var recipesBasin = RecipeHelper.getRecipes(recipeManager, TinkerRecipeTypes.CASTING_BASIN.get(), ItemCastingRecipe.class);
         var recipesTable = RecipeHelper.getRecipes(recipeManager, TinkerRecipeTypes.CASTING_TABLE.get(), ItemCastingRecipe.class);
@@ -56,7 +60,7 @@ public class ItemCastingMapper implements IEMCMapper<NormalizedSimpleStack, Long
             }));
 
             inputs.forEach(input -> {
-                iMappingCollector.addConversion(count, NSSItem.createItem(out), input);
+                collector.addConversion(count, NSSItem.createItem(out), input, EMCMapperUtils.FULL_BIG_FRACTION_ARITHMETIC);
             });
         });
     }

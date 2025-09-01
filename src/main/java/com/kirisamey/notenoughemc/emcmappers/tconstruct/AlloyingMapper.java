@@ -2,6 +2,7 @@ package com.kirisamey.notenoughemc.emcmappers.tconstruct;
 
 import com.electronwill.nightconfig.core.file.CommentedFileConfig;
 import com.kirisamey.notenoughemc.utils.EMCMapperUtils;
+import com.mojang.logging.LogUtils;
 import moze_intel.projecte.api.mapper.EMCMapper;
 import moze_intel.projecte.api.mapper.IEMCMapper;
 import moze_intel.projecte.api.mapper.collector.IMappingCollector;
@@ -40,8 +41,10 @@ public class AlloyingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
         var recipeManager = reloadableServerResources.getRecipeManager();
         var recipes = RecipeHelper.getRecipes(recipeManager, TinkerRecipeTypes.ALLOYING.get(), AlloyRecipe.class);
 
+        var debugLogger = LogUtils.getLogger().atDebug();
         for (var recipe : recipes) {
             var out = recipe.getOutput();
+            var outStack = NSSFluid.createFluid(out);
             var amount = out.getAmount();
             var ingredients = recipe.getInputs();
 
@@ -61,7 +64,8 @@ public class AlloyingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
                     FluidStack::getAmount,
                     Integer::sum
             ))).forEach(input -> {
-                collector.addConversion(amount, NSSFluid.createFluid(out), input, EMCMapperUtils.FULL_BIG_FRACTION_ARITHMETIC);
+                debugLogger.log("out:" + outStack + ", amount:" + amount + ", input:" + input);
+                collector.addConversion(amount, outStack, input, EMCMapperUtils.FULL_BIG_FRACTION_ARITHMETIC);
             });
         }
     }

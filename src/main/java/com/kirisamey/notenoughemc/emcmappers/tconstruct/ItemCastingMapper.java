@@ -2,6 +2,7 @@ package com.kirisamey.notenoughemc.emcmappers.tconstruct;
 
 import com.electronwill.nightconfig.core.file.CommentedFileConfig;
 import com.kirisamey.notenoughemc.utils.EMCMapperUtils;
+import com.mojang.logging.LogUtils;
 import moze_intel.projecte.api.mapper.EMCMapper;
 import moze_intel.projecte.api.mapper.IEMCMapper;
 import moze_intel.projecte.api.mapper.collector.IMappingCollector;
@@ -43,10 +44,12 @@ public class ItemCastingMapper implements IEMCMapper<NormalizedSimpleStack, Long
         var recipesTable = RecipeHelper.getRecipes(recipeManager, TinkerRecipeTypes.CASTING_TABLE.get(), ItemCastingRecipe.class);
         var recipes = Stream.concat(recipesBasin.stream(), recipesTable.stream());
 
+        var debugLogger = LogUtils.getLogger().atDebug();
         recipes.forEach(recipe -> {
             var out = recipe.getOutput();
             var count = out.getCount();
             if (out.isEmpty()) return; // idk why the fuck this may be empty, but it does happen.
+            var outStack = NSSItem.createItem(out);
 
             var items = new ArrayList<>(recipe.getCastItems());
             var fluids = recipe.getFluids();
@@ -60,7 +63,8 @@ public class ItemCastingMapper implements IEMCMapper<NormalizedSimpleStack, Long
             }));
 
             inputs.forEach(input -> {
-                collector.addConversion(count, NSSItem.createItem(out), input, EMCMapperUtils.FULL_BIG_FRACTION_ARITHMETIC);
+                debugLogger.log("out:" + outStack + ", count:" + count + ", input:" + input);
+                collector.addConversion(count, outStack, input, EMCMapperUtils.FULL_BIG_FRACTION_ARITHMETIC);
             });
         });
     }

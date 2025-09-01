@@ -118,13 +118,14 @@ public class MeltingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
             }
         }
 
+        var debugLogger = LogUtils.getLogger().atDebug();
         finalRecipes.values().forEach(matRecipes -> matRecipes.getInputs().forEach(recipe -> {
             // Java's stupid API forced me to do it this way
             // Map<NormalizedSimpleStack, Integer> input = Map.of(recipe.getInputType(), recipe.getInputCount());
             Map<NormalizedSimpleStack, Integer> input = new HashMap<>();
             input.put(recipe.getInputType(), recipe.getInputCount());
 
-            LogUtils.getLogger().atDebug().log("out:" + matRecipes.getOutType() + ", amount:" + recipe.outAmount + ", input:" + input);
+            debugLogger.log("out:" + matRecipes.getOutType() + ", amount:" + recipe.outAmount + ", input:" + input);
             collector.addConversion(recipe.outAmount, matRecipes.outType, input, EMCMapperUtils.FULL_BIG_FRACTION_ARITHMETIC);
         }));
     }

@@ -163,12 +163,10 @@ dependencies {
 
     // mods
     implementation fg.deobf("curse.maven:projecte-226410:4860859")
+    implementation fg.deobf("curse.maven:tinkers-construct-74072:6603344")
 
     compileOnly fg.deobf("curse.maven:mantle-74924:6603205")
-    compileOnly fg.deobf("curse.maven:tinkers-construct-74072:6603344")
-
     runtimeOnly fg.deobf("curse.maven:mantle-74924:6603205")
-    runtimeOnly fg.deobf("curse.maven:tinkers-construct-74072:6603344")
 
     // tools
     runtimeOnly fg.deobf("curse.maven:jei-238222:6600311")

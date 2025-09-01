@@ -55,7 +55,7 @@ public class ItemCastingMapper implements IEMCMapper<NormalizedSimpleStack, Long
             var inputs = items.stream().flatMap(is -> fluids.stream().map(fs -> {
                 Map<NormalizedSimpleStack, Integer> input = new HashMap<>();
                 input.put(NSSFluid.createFluid(fs), fs.getAmount());
-                if (is != null) input.put(NSSItem.createItem(is), is.getCount());
+                if (is != null && recipe.isConsumed()) input.put(NSSItem.createItem(is), is.getCount());
                 return input;
             }));
 

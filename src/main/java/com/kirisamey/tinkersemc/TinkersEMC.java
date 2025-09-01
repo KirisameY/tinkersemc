@@ -1,4 +1,4 @@
-package com.kirisamey.notenoughemc;
+package com.kirisamey.tinkersemc;
 
 import com.mojang.logging.LogUtils;
 import net.minecraftforge.common.MinecraftForge;

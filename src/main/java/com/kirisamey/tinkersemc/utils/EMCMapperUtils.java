@@ -1,4 +1,4 @@
-package com.kirisamey.notenoughemc.utils;
+package com.kirisamey.tinkersemc.utils;
 
 import com.mojang.logging.LogUtils;
 import moze_intel.projecte.api.mapper.arithmetic.IValueArithmetic;

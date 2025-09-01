@@ -1,7 +1,7 @@
-package com.kirisamey.notenoughemc.emcmappers.tconstruct;
+package com.kirisamey.tinkersemc.emcmappers.tconstruct;
 
 import com.electronwill.nightconfig.core.file.CommentedFileConfig;
-import com.kirisamey.notenoughemc.utils.EMCMapperUtils;
+import com.kirisamey.tinkersemc.utils.EMCMapperUtils;
 import moze_intel.projecte.api.mapper.EMCMapper;
 import moze_intel.projecte.api.mapper.IEMCMapper;
 import moze_intel.projecte.api.mapper.collector.IMappingCollector;

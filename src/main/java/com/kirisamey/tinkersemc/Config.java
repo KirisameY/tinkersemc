@@ -1,4 +1,4 @@
-package com.kirisamey.notenoughemc;
+package com.kirisamey.tinkersemc;
 
 import net.minecraftforge.common.ForgeConfigSpec;
 import net.minecraftforge.eventbus.api.SubscribeEvent;

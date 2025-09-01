@@ -44,7 +44,7 @@ public class ItemCastingMapper implements IEMCMapper<NormalizedSimpleStack, Long
         var recipesTable = RecipeHelper.getRecipes(recipeManager, TinkerRecipeTypes.CASTING_TABLE.get(), ItemCastingRecipe.class);
         var recipes = Stream.concat(recipesBasin.stream(), recipesTable.stream());
 
-        var debugLogger = LogUtils.getLogger().atDebug();
+        var logger = LogUtils.getLogger();
         recipes.forEach(recipe -> {
             var out = recipe.getOutput();
             var count = out.getCount();
@@ -63,7 +63,7 @@ public class ItemCastingMapper implements IEMCMapper<NormalizedSimpleStack, Long
             }));
 
             inputs.forEach(input -> {
-                debugLogger.log("out:" + outStack + ", count:" + count + ", input:" + input);
+                logger.atDebug().log("out:" + outStack + ", count:" + count + ", input:" + input);
                 collector.addConversion(count, outStack, input, EMCMapperUtils.FULL_BIG_FRACTION_ARITHMETIC);
             });
         });

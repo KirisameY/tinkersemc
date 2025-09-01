@@ -41,7 +41,7 @@ public class AlloyingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
         var recipeManager = reloadableServerResources.getRecipeManager();
         var recipes = RecipeHelper.getRecipes(recipeManager, TinkerRecipeTypes.ALLOYING.get(), AlloyRecipe.class);
 
-        var debugLogger = LogUtils.getLogger().atDebug();
+        var logger = LogUtils.getLogger();
         for (var recipe : recipes) {
             var out = recipe.getOutput();
             var outStack = NSSFluid.createFluid(out);
@@ -64,7 +64,7 @@ public class AlloyingMapper implements IEMCMapper<NormalizedSimpleStack, Long> {
                     FluidStack::getAmount,
                     Integer::sum
             ))).forEach(input -> {
-                debugLogger.log("out:" + outStack + ", amount:" + amount + ", input:" + input);
+                logger.atDebug().log("out:" + outStack + ", amount:" + amount + ", input:" + input);
                 collector.addConversion(amount, outStack, input, EMCMapperUtils.FULL_BIG_FRACTION_ARITHMETIC);
             });
         }
